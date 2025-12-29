@@ -1,0 +1,43 @@
+{
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/teste",
+        "destination": "/teste.html"
+      },
+      {
+        "source": "/",
+        "destination": "/biblioteca.html"
+      },
+      {
+        "source": "/login",
+        "destination": "/login.html"
+      },
+      {
+        "source": "/register",
+        "destination": "/register.html"
+      },
+      {
+        "source": "/cadastro-livro",
+        "destination": "/cadastro-livro.html"
+      },
+      {
+        "source": "/debug",
+        "destination": "/debug.html"
+      },
+      {
+        "source": "/biblioteca",
+        "destination": "/biblioteca.html"
+      }
+    ]
+  },
+  "database": {
+    "rules": "database.rules.json"
+  }
+}

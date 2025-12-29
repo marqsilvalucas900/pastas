@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pirâmide Numérica</title>
+    <!-- fundo preto e letras brancas -->
+    <style>
+        body {
+            background-color: black;
+            color: white;
+        }
+        .stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;  /* centraliza horizontalmente */
+            width: max-content;   /* largura da maior linha */
+            margin: 0 auto;
+        }
+
+        .stack p {
+            margin: 4px 0;
+            white-space: nowrap;
+            font-family: monospace;
+        }
+
+
+    </style>
+</head>
+<body>
+    
+    
+
+    <div class="stack">
+    
+    </div>
+
+
+<script>
+
+    function consumado(vet){
+        for(let i = 0; i < vet.length; i++){
+            if(vet[i] != 0){
+                console.log("nao consumado");
+                return false;
+            }
+        }
+
+        console.log("consumado");
+        return true;
+    }
+
+    function essaPiramideGuardaUmMonstro(){
+        let min = 1;
+        let max = 10;
+        
+        let OFim = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+        
+        //No principio era caos. Tudo era vazio e sem forma. E então Deus criou os arcontes.
+        //Dentre eles Sophia, aquela que gerou o demiurgo, o artífice do cárcere.
+        //E então, com o sopro do Deus cego, a aleatoriedade se ajuntou num primeiro arranjo.
+        for(let i = 0; i < OFim.length; i++){
+            if(i%2 == 0){
+                //converte para int
+                let numeroAleatorio = Math.floor(Math.random() * (max - min) + min);
+                OFim[i] = numeroAleatorio;    
+            }
+
+        }
+        console.log(OFim);
+        let conteudoAtual = document.querySelector(".stack").innerHTML;
+            document.querySelector(".stack").innerHTML = "";
+            let novoConteudo = '';
+            for(let i = 0; i < OFim.length; i++){
+                if(OFim[i] != 0){
+                    novoConteudo += " " + OFim[i] + " ";
+                }
+            }
+            //cria uma tag p com todo o conteudo da linha
+            novoConteudo = "<p>" + novoConteudo + "</p>";
+            document.querySelector(".stack").innerHTML = novoConteudo + conteudoAtual;
+            
+
+        //Do Deus verdadeiro emanam os mundos. Vc pode percorrer a pirâmide até o topo
+        // ao longo dela verás as coisas se complementando até atingir a síntese
+        let FimConsumado = false;
+        let j = 1;
+        while(j<=OFim.length){
+            let centelhaSalva = 0;
+            for(let i = 0;i < OFim.length; i++){
+                if(OFim[i] > 0)
+                {
+                    if(centelhaSalva != 0)
+                    {
+                        OFim[i-1] = OFim[i] + centelhaSalva;
+                    }
+                    centelhaSalva = OFim[i];
+                    OFim[i] = 0;
+                }
+
+            }
+            //renderiza as tag p atual no vetor OFim
+            let conteudoAtual = document.querySelector(".stack").innerHTML;
+            document.querySelector(".stack").innerHTML = "";
+            let novoConteudo = '';
+            for(let i = 0; i < OFim.length; i++){
+                if(OFim[i] != 0){
+                    novoConteudo += " " + OFim[i] + " ";
+                }
+            }
+            //cria uma tag p com todo o conteudo da linha
+            novoConteudo = "<p>" + novoConteudo + "</p>";
+            document.querySelector(".stack").innerHTML = novoConteudo + conteudoAtual;
+            j++;
+            FimConsumado = consumado(OFim);
+            console.log(OFim);
+        }
+    
+    }
+
+    function essaPiramideGuardaUmMonstro2(){
+        let min = 1;
+        let max = 10;
+        
+        let OFim = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+        
+        //No principio era caos. Tudo era vazio e sem forma. E então Deus criou os arcontes.
+        //Dentre eles Sophia, aquela que gerou o demiurgo, o artífice do cárcere.
+        //E então, com o sopro do Deus cego, a aleatoriedade se ajuntou num primeiro arranjo.
+        for(let i = 0; i < OFim.length; i++){
+            if(i%2 == 0){
+                //converte para int
+                let numeroAleatorio = Math.floor(Math.random() * (max - min) + min);
+                OFim[i] = numeroAleatorio;    
+            }
+
+        }
+        console.log(OFim);
+        let conteudoAtual = document.querySelector(".stack").innerHTML;
+            document.querySelector(".stack").innerHTML = "";
+            let novoConteudo = '';
+            for(let i = 0; i < OFim.length; i++){
+                if(OFim[i] != 0){
+                    novoConteudo += " " + OFim[i] + " ";
+                }
+            }
+            //cria uma tag p com todo o conteudo da linha
+            novoConteudo = "<p>" + novoConteudo + "</p>";
+            document.querySelector(".stack").innerHTML = novoConteudo + conteudoAtual;
+            
+
+        //Do Deus verdadeiro emanam os mundos. Vc pode percorrer a pirâmide até o topo
+        // ao longo dela verás as coisas se complementando até atingir a síntese
+        let FimConsumado = false;
+        let j = 1;
+        while(j<=OFim.length){
+            let centelhaSalva = 0;
+            for(let i = 0;i < OFim.length; i++){
+                if(OFim[i] > 0)
+                {
+                    if(centelhaSalva != 0)
+                    {
+                        OFim[i-1] = OFim[i] + centelhaSalva;
+                        centelhaSalva = 0;
+                    }
+                    else{
+                        centelhaSalva = OFim[i];
+                        
+                    }
+                    OFim[i] = 0;
+                }
+
+            }
+            //renderiza as tag p atual no vetor OFim
+            let conteudoAtual = document.querySelector(".stack").innerHTML;
+            document.querySelector(".stack").innerHTML = "";
+            let novoConteudo = '';
+            for(let i = 0; i < OFim.length; i++){
+                if(OFim[i] != 0){
+                    novoConteudo += " " + OFim[i] + " ";
+                }
+            }
+            //quando acabar o loop adiciona uma quebra de linha no final 
+            novoConteudo += "<br>";
+            document.querySelector(".stack").innerHTML = novoConteudo + conteudoAtual;
+            j++;
+            FimConsumado = consumado(OFim);
+            console.log(OFim);
+        }
+    
+    }
+
+    
+    essaPiramideGuardaUmMonstro2();
+
+</script>
+
+
+
+
+</body>
+</html>

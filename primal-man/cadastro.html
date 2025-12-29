@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Livraria do Burro/Cadastro</title>
+</head>
+
+<body>
+    <form
+        onsubmit="addBookToJson(DB_KEY, document.getElementById('name').value, document.getElementById('image').value, document.getElementById('download').value, document.getElementById('categoria').value); return false;">
+        <!-- deve ficar um abaixo do outro -->
+        <div style="display: flex; align-items: center;">
+            <label for="name">Nome do Livro:</label>
+            <input id="name" type="text" placeholder="Nome do Livro" style="width: 300px; padding: 5px; margin: 10px;">
+        </div>
+
+        <div style="display: flex; align-items: center;">
+            <label for="image">Link da Imagem:</label>
+            <input id="image" type="text" placeholder="Link da Imagem"
+                style="width: 300px; padding: 5px; margin: 10px;">
+        </div>
+
+        <div style="display: flex; align-items: center;">
+            <label for="download">Link de Download:</label>
+            <input id="download" type="text" placeholder="Link de Download"
+                style="width: 300px; padding: 5px; margin: 10px;">
+        </div>
+        <!-- categoria deve ser um selector -->
+        <div style="display: flex; align-items: center;">
+            <label for="categoria">Categoria:</label>
+            <select id="categoria" style="width: 300px; padding: 5px; margin: 10px;">
+                <option value="Ficção">Ficção</option>
+                <option value="Romance">Romance</option>
+                <option value="Terror">Terror</option>
+                <option value="Ciência">Ciência</option>
+                <option value="História">História</option>
+                <option value="Concurso">Concurso</option>
+                <option value="Programação">Programação</option>
+            </select>
+        </div>
+
+        <button type="submit">Adicionar Livro</button>
+    </form>
+
+    <script src="livraria.js"></script>
+    <script>
+        const DB_KEY = 'OHCLmBJn8PJsLKPYUb5dYSxb';
+
+    </script>
+
+</body>
+
+</html>
+
+
+<!-- const newBook = {
+        id: books.length + 1,
+        name: bookName,
+        image: imageLink,
+        download: downloadUrl
+    }; -->

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug</title>
+</head>
+
+<body>
+
+    <button id="btnLogout">Logout</button>
+
+
+
+
+    <script type="module">
+        //debugar os services
+        import {db} from "./js/firebase/firebase.js";
+        import { logout } from "./js/services/authService.js";
+        import { getAllUsersOnce } from "./js/services/usuarioService.js";
+        import { salvarUsuarios } from "./js/services/usuarioService.js";
+        import { registerEmail } from "./js/services/authService.js";
+        import { loginEmail } from "./js/services/authService.js";
+        import { onAuthChange } from "./js/services/authService.js";
+        import { getAllBooksOnce } from "./js/services/bookService.js";
+        
+        const DB = db.db;
+        
+        // Adicionar event listener ao botão de logout
+        // document.getElementById('btnLogout').addEventListener('click', () => {
+        //     logout()
+        //         .then(() => console.log("✅ Logout realizado com sucesso!"))
+        //         .catch(error => console.error("❌ Erro no logout:", error.code));
+        // });
+
+
+        // console.log("Debugando os services");
+
+        // //salvar usuarios de teste antes
+        // salvarUsuarios("1", { nome: "Lucas", email: "lucas@gmail.com", senha: "123" });
+        // salvarUsuarios("2", { nome: "Maria", email: "maria@gmail.com", senha: "123" });
+        // salvarUsuarios("3", { nome: "João", email: "joao@gmail.com", senha: "123" });
+
+
+        // getAllUsersOnce().then(users => console.log("✅ Usuarios do DB:", users));
+
+        // // Observar mudanças de autenticação
+        // onAuthChange(user => {
+        //     if (user) {
+        //         console.log("✅ Usuário autenticado:", user);
+        //     } else {DE
+        //         console.log("❌ Usuário não autenticado");
+        //     }
+        // });
+
+        // // Testar registro (vai dar erro se já existir, mas tudo bem)
+        // registerEmail("lucas@gmail.com", "1234567")
+        //     .then(() => console.log("✅ Usuário registrado com sucesso!"))
+        //     .catch(error => console.log("⚠️ Erro no registro (esperado se já existe):", error.code));
+
+        // // Testar login
+        // loginEmail("lucas@gmail.com", "1234567")
+        //     .then(() => console.log("✅ Login realizado com sucesso!"))
+        //     .catch(error => console.error("❌ Erro no login:", error.code));
+
+
+        const books = await getAllBooksOnce(DB)
+
+        books.forEach(book => {
+            console.log(book.title);
+        });
+
+        // console.log("book: ",books);
+    </script>
+</body>
+
+</html>

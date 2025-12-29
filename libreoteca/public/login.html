@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="./css/login.css">
+
+</head>
+
+<body>
+    <!-- formulario chama a função login  ao ser submetido-->
+    <form id="formLogin">
+        <div class="imgcontainer">
+            <img src="./assets/images/img_avatar2.png" alt="Avatar" class="avatar">
+        </div>
+
+        <div class="container">
+            <label for="email"><b>Email</b></label>
+            <input type="text" placeholder="Enter Email" name="email" id="email" required>
+            <div id="messageContainerEmail"></div>
+
+            <label for="password"><b>Password</b></label>
+            <input type="password" placeholder="Enter Password" name="password" id="password" required>
+            <div id="messageContainerPassword"></div>
+
+            <button type="submit">Login</button>
+            <label>
+                <a href="./register.html">Register</a>
+            </label>
+            <div id="messageContainer"></div>
+        </div>
+
+        <div class="container" style="background-color:#f1f1f1">
+            <button type="button" class="cancelbtn">Cancel</button>
+            <span class="psw">Forgot <a href="#">password?</a></span>
+        </div>
+    </form>
+
+    <script type="module">
+
+        import { login } from "./js/controllers/userController.js";
+
+        const form = document.getElementById("formLogin");
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault(); // corta o reload na raiz do evento
+            login();
+        });
+
+
+
+    </script>
+
+</body>
+
+</html>

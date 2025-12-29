@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "firebase": "^12.6.0"
+  },
+  "hosting": {
+    "site": "libreoteca",
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

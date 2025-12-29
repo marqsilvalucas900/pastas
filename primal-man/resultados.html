@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Livraria do Burro - Resultados</title>
+</head>
+
+<style>
+    body {
+        background-color: #5D4037;
+        color: white;
+    }
+
+    a {
+        color: #f8fafc;
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: #38bdf8;
+        text-decoration: underline;
+    }
+</style>
+
+<body>
+    <h1>Resultados da Pesquisa</h1>
+    <a href="livraria-do-burro">Voltar</a>
+
+    <div id="results-container" style="display: flex; flex-wrap: wrap; padding: 10px;">
+        <!-- Resultados serão carregados aqui -->
+    </div>
+
+    <script src="livraria.js"></script>
+    <script>
+        const DB_KEY = 'OHCLmBJn8PJsLKPYUb5dYSxb';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q') ? params.get('q').toLowerCase() : '';
+            const category = params.get('category');
+
+            const books = await getBooks(DB_KEY);
+
+            const filteredBooks = books.filter(book => {
+                const matchesQuery = !query || book.name.toLowerCase().includes(query);
+                const matchesCategory = !category || (book.category && book.category === category);
+                return matchesQuery && matchesCategory;
+            });
+
+            renderBooks(filteredBooks, 'results-container');
+        });
+    </script>
+</body>
+
+</html>

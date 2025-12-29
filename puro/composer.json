@@ -1,0 +1,19 @@
+{
+    "name": "lucas/puro",
+    "autoload": {
+        "psr-4": {
+            "Lucas\\Puro\\": "src/",
+            "App\\": "src/app/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Lucas Marques Silva",
+            "email": "marqsilvalucas900@gmail.com"
+        }
+    ],
+    "require": {
+        "firebase/php-jwt": "^7.0",
+        "vlucas/phpdotenv": "^5.6"
+    }
+}

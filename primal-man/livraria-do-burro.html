@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Livraria do Burro</title>
+</head>
+
+<style>
+    body {
+        background-color: #5D4037;
+        color: white;
+        margin: 0;
+        font-family: sans-serif;
+    }
+
+    a {
+        color: #f8fafc;
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: #38bdf8;
+        text-decoration: underline;
+    }
+
+    .main-container {
+        display: flex;
+        min-height: 100vh;
+    }
+
+    .search-wrapper {
+        display: flex;
+        justify-content: center;
+        padding: 10px;
+    }
+
+    .search-box {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .search-input {
+        width: 300px;
+        height: 30px;
+        padding: 5px;
+        margin: 10px;
+        max-width: 100%;
+    }
+
+    .sidebar {
+        width: 200px;
+        padding: 10px;
+        border-right: 1px solid black;
+        flex-shrink: 0;
+    }
+
+    .content-area {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #book-container {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 10px;
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .footer {
+        text-align: center;
+        margin-top: 20px;
+        padding: 20px;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+        .main-container {
+            flex-direction: column;
+        }
+
+        .sidebar {
+            width: 100%;
+            border-right: none;
+            border-bottom: 1px solid black;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .sidebar div {
+            display: inline-block;
+            margin: 5px;
+            padding: 5px;
+            background-color: rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+        }
+
+        .search-input {
+            width: 100%;
+            margin: 5px 0;
+        }
+
+        .search-box {
+            flex-direction: column;
+            width: 100%;
+        }
+    }
+</style>
+
+<body>
+    <div class="search-wrapper">
+        <div class="search-box">
+            <label for="pesquisa">Pesquisar</label>
+            <input id="pesquisa" type="text" placeholder="Pesquisar livros..." class="search-input">
+        </div>
+    </div>
+    <!-- <figure style="position: fixed; top: 10px; right: 10px; margin: 0; display: flex; align-items: center; gap: 10px;">
+        <figcaption>Há uma musica para ouvir aqui.</figcaption>
+        <audio controls autoplay loop
+            src="https://cdn.pixabay.com/download/audio/2025/11/26/audio_df1d75be48.mp3?filename=mystery-mystic-mystical-music-442826.mp3">
+        </audio>
+    </figure> -->
+
+    <div class="main-container">
+        <div class="sidebar">
+            <h3>Categorias</h3>
+            <div><a class="categorias" href="livraria-do-burro.html?category=all">Todos os Livros</a></div>
+            <div><a class="categorias" href="livraria-do-burro.html?category=Ficção">Ficção</a></div>
+            <div><a class="categorias" href="livraria-do-burro.html?category=Romance">Romance</a></div>
+            <div><a class="categorias" href="livraria-do-burro.html?category=Terror">Terror</a></div>
+            <div><a class="categorias" href="livraria-do-burro.html?category=Ciência">Ciência</a></div>
+            <div><a class="categorias" href="livraria-do-burro.html?category=História">História</a></div>
+            <div><a class="categorias" href="livraria-do-burro.html?category=Concurso">Concurso</a></div>
+            <div><a class="categorias" href="livraria-do-burro.html?category=Programação">Programação</a></div>
+        </div>
+
+
+        <div class="content-area">
+            <div id="book-container">
+                <!-- Livros serão carregados aqui -->
+            </div>
+            <!-- centralize -->
+            <div id="pagination" style="display: flex; justify-content: center;"></div>
+        </div>
+
+        <script>
+            const DB_KEY = 'OHCLmBJn8PJsLKPYUb5dYSxb';
+
+            document.addEventListener('DOMContentLoaded', async () => {
+                const params = new URLSearchParams(window.location.search);
+                const category = params.get('category');
+                const page = parseInt(params.get('page'));
+                let query = params.get('q');
+
+                let books = await getBooks(DB_KEY);
+
+
+                if (category && category != 'all') {
+                    books = books.filter(book => book.category === category);
+
+                }
+
+                if (query) {
+                    query = decodeURIComponent(query);
+                    console.log('query: ', query);
+                    const lowerQuery = query.toLowerCase();
+                    books = books.filter(book => book.name && book.name.toLowerCase().includes(lowerQuery));
+                    document.getElementById('pesquisa').value = query;
+                    console.log('books query', books);
+                    console.log('book');
+                }
+
+                const totalBooks = books.length;
+
+                if (page) {
+                    books = books.slice((page - 1) * 10, page * 10);
+                    console.log('books page ', books);
+                }
+                renderBooks(books, 'book-container');
+                renderPagination(totalBooks, page || 1, category, query);
+
+                const searchInput = document.getElementById('pesquisa');
+                searchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        window.location.href = `livraria-do-burro.html?page=1&q=${encodeURIComponent(searchInput.value)}`;
+                    }
+                });
+
+                const count = await countCategory(DB_KEY);
+                console.log('count', count);
+                Array.from(document.getElementsByClassName('categorias')).forEach(a => {
+                    //um span com texto vermelho
+                    const span = document.createElement('span');
+                    span.textContent = count[a.textContent];
+                    span.style.color = 'red';
+                    span.style.marginLeft = '5px';
+                    a.appendChild(span);
+                });
+            });
+
+
+
+
+        </script>
+    </div>
+
+    <div class="footer">
+        Odeio frontend e uma carinha feliz :)
+    </div>
+
+
+
+    <script src="livraria.js"></script>
+
+</body>
+
+</html>

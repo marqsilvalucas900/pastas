@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+
+
+
+
+
+    <script type="module">
+        //debugar os services
+
+
+        import { getAllUsersOnce } from "../services/usuarioService.js";
+        import { salvarUsuarios } from "../services/usuarioService.js";
+
+        console.log("Debugando os services");
+
+        //salvar usuarios de teste antes
+        salvarUsuarios("1", { nome: "Lucas", email: "lucas@gmail.com", senha: "123" });
+        salvarUsuarios("2", { nome: "Maria", email: "maria@gmail.com", senha: "123" });
+        salvarUsuarios("3", { nome: "João", email: "joao@gmail.com", senha: "123" });
+
+
+        getAllUsersOnce().then(users => console.log("Usuarios", users));
+
+
+
+
+    </script>
+
+
+</body>
+
+</html>

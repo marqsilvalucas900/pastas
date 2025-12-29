@@ -1,0 +1,86 @@
+<html>
+
+<head>
+    <title>Editar Livro</title>
+    <style>
+        body {
+            background-color: #5D4037;
+            color: white;
+        }
+
+        a {
+            color: #f8fafc;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #38bdf8;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Editar Livro</h1>
+    <p>Insira os dados do livro que deseja editar:</p>
+    <p>Insira o ID do livro:</p>
+    <input type="text" id="id" name="id">
+    <br>
+    <p>Insira o nome do livro:</p>
+    <input type="text" id="name" name="name">
+    <br>
+    <p>Insira o link da imagem do livro:</p>
+    <input type="text" id="image" name="image">
+    <br>
+    <p>Insira o link de download do livro:</p>
+    <input type="text" id="download" name="download">
+    <br>
+    <p>Insira a categoria do livro:</p>
+    <input type="text" id="categoria" name="categoria">
+    <br>
+    <input type="submit" value="Salvar">
+
+
+    <form>
+        <label for="name">Nome:</label>
+        <input type="text" id="name" name="name">
+        <br>
+        <label for="image">Imagem:</label>
+        <input type="text" id="image" name="image">
+        <br>
+        <label for="download">Download:</label>
+        <input type="text" id="download" name="download">
+        <br>
+        <label for="categoria">Categoria:</label>
+        <input type="text" id="categoria" name="categoria">
+        <br>
+        <input type="submit" value="Salvar">
+    </form>
+</body>
+
+<script src="livraria.js"></script>
+<script>
+    const DB_KEY = 'OHCLmBJn8PJsLKPYUb5dYSxb';
+    const id = document.getElementById('id').value;
+    const name = document.getElementById('name').value;
+    const image = document.getElementById('image').value;
+    const download = document.getElementById('download').value;
+    const categoria = document.getElementById('categoria').value;
+
+    const book = {
+        id: id,
+        name: name,
+        image: image,
+        download: download,
+        categoria: categoria
+    };
+
+    const updatedData = JSON.stringify(book);
+    saveText(DB_KEY, updatedData);
+
+
+
+</script>
+</body>
+
+</html>

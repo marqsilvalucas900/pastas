@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Gratuita - Livros para Download</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/biblioteca.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1723989811992696"
+     crossorigin="anonymous"></script>
+     
+</head>
+
+<body>
+    <!-- Botão menu móvel -->
+    <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar/Navbar lateral -->
+    <nav class="sidebar" id="sidebar">
+        <div class="logo">
+            <h1>Biblioteca<span>Gratuita</span></h1>
+            <p>Livros para download livre</p>
+        </div>
+
+        <div class="categories">
+            <h3>Categorias</h3>
+            <ul class="category-list">
+                <li class="category-item active" data-category="all">
+                    <i class="fas fa-globe"></i>Todos os Livros
+                </li>
+                <!-- Categories will be dynamically loaded here -->
+            </ul>
+        </div>
+
+        <div class="footer-sidebar">
+            <p>© 2023 Biblioteca Gratuita</p>
+            <p>Todos os livros são de domínio público</p>
+        </div>
+    </nav>
+
+    <!-- Conteúdo principal -->
+    <main class="main-content">
+        <div class="header">
+            <div>
+                <h2>Livros Disponíveis para Download</h2>
+                <p>Explore nossa coleção de livros gratuitos</p>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Buscar livros...">
+                <button id="searchButton"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+
+        <!-- Estatísticas -->
+        <!-- <div class="stats">
+            <div class="stat-card stat-1">
+                <div class="stat-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>1,245</h3>
+                    <p>Livros disponíveis</p>
+                </div>
+            </div>
+            <div class="stat-card stat-2">
+                <div class="stat-icon">
+                    <i class="fas fa-download"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>58,432</h3>
+                    <p>Downloads realizados</p>
+                </div>
+            </div>
+            <div class="stat-card stat-3">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>12,589</h3>
+                    <p>Leitores ativos</p>
+                </div>
+            </div>
+        </div> -->
+
+        <!-- Livros em destaque -->
+        <div class="books-container" >
+            <div class="section-title">
+                <h3>Livros em Destaque</h3>
+                <a href="#" class="view-all">Ver todos</a>
+            </div>
+            <div class="books-grid" id="booksGrid">
+                <!-- Loader -->
+                <div class="loader" id="booksLoader"></div>
+                <!-- Os livros serão inseridos aqui via JavaScript -->
+                 
+            </div>
+
+            
+            <div class="pagination">
+                <a href="#">&laquo;</a>
+                <a href="#">&raquo;</a>
+            </div>
+        </div>
+
+    <script type="module">
+        import {db} from "./js/firebase/firebase.js"
+        import {listBooks, searchBooks} from "./js/controllers/bookController.js"
+        import {listCategories} from "./js/controllers/categoryController.js"
+        
+        let category = "all";
+        let page = 1;
+        let currentSearch = "";
+        
+        // Load initial books
+        listBooks(db, category, page);
+        
+        // Load categories dynamically
+        listCategories(db, (selectedCategory) => {
+            category = selectedCategory;
+            page = 1;
+            currentSearch = ""; // Clear search when changing category
+            document.getElementById('searchInput').value = ""; // Clear search input
+            listBooks(db, category, page);
+        });
+        
+        // Add click handler for "Todos os Livros"
+        const allBooksItem = document.querySelector('[data-category="all"]');
+        if (allBooksItem) {
+            allBooksItem.addEventListener('click', () => {
+                document.querySelectorAll('.category-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                allBooksItem.classList.add('active');
+                category = "all";
+                page = 1;
+                currentSearch = ""; // Clear search
+                document.getElementById('searchInput').value = ""; // Clear search input
+                listBooks(db, category, page);
+            });
+        }
+        
+        // Search functionality
+        function performSearch() {
+            const searchInput = document.getElementById('searchInput');
+            const query = searchInput.value.trim();
+            
+            currentSearch = query;
+            page = 1;
+            
+            if (query === "") {
+                // If search is empty, show books from current category
+                listBooks(db, category, page);
+            } else {
+                // Perform search
+                searchBooks(db, query, page);
+            }
+        }
+        
+        // Search button click handler
+        const searchButton = document.getElementById('searchButton');
+        if (searchButton) {
+            searchButton.addEventListener('click', performSearch);
+        }
+        
+        // Search input Enter key handler
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('keypress', (event) => {
+                if (event.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        }
+        
+        // Menu toggle para mobile
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        if (menuToggle && sidebar) {
+            menuToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('active');
+            });
+        }
+    
+    </script>
+</body>
+
+</html>
